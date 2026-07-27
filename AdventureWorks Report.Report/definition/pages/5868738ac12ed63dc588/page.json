@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "5868738ac12ed63dc588",
+  "displayName": "Customer Detail",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "10fa88aacf5b6ce98ca8",
+      "target": "542fe443e119201fc209",
+      "type": "DataFilter"
+    },
+    {
+      "source": "10fa88aacf5b6ce98ca8",
+      "target": "cf3c7725b34602e872ba",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d07ca27e46fee336c04a",
+      "target": "10fa88aacf5b6ce98ca8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d07ca27e46fee336c04a",
+      "target": "cf3c7725b34602e872ba",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d07ca27e46fee336c04a",
+      "target": "542fe443e119201fc209",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf3c7725b34602e872ba",
+      "target": "542fe443e119201fc209",
+      "type": "DataFilter"
+    }
+  ]
+}

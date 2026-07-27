@@ -1,0 +1,36 @@
+relationship 0a13af40-8d50-cdd1-8a82-1d75f57946a4
+	fromColumn: 'Sales Data'.TerritoryKey
+	toColumn: 'Territorys Lookup'.SalesTerritoryKey
+
+relationship 7a46e373-aeae-f16b-8249-da6bcb724644
+	fromColumn: 'Sales Data'.CustomerKey
+	toColumn: 'Customer Lookup'.CustomerKey
+
+relationship c702dac0-aff0-dce7-be89-0e4ad3f3bc7c
+	fromColumn: 'Sales Data'.OrderDate
+	toColumn: 'Calendar Lookup'.Date
+
+relationship 0962173e-a7b1-9064-5880-a40331ef0c90
+	fromColumn: 'Sales Data'.ProductKey
+	toColumn: 'Product Lookup'.ProductKey
+
+relationship 99d7a78a-711f-31f3-6548-87acb735982b
+	fromColumn: 'Product Lookup'.ProductSubcategoryKey
+	toColumn: 'Product Subcategories Lookup'.ProductSubcategoryKey
+
+relationship 49996c95-d48f-0ce1-929e-0f1235cadef6
+	fromColumn: 'Product Subcategories Lookup'.ProductCategoryKey
+	toColumn: 'Product Categories Lookup'.ProductCategoryKey
+
+relationship 982fe583-b8e5-f9f6-3680-0faf13af743b
+	fromColumn: 'Returns Data'.ProductKey
+	toColumn: 'Product Lookup'.ProductKey
+
+relationship 4182efcc-29ed-6e21-a4fd-c7ef13207147
+	fromColumn: 'Returns Data'.ReturnDate
+	toColumn: 'Calendar Lookup'.Date
+
+relationship 7d9f47fb-4bd2-994f-c668-1b3304da0316
+	fromColumn: 'Returns Data'.TerritoryKey
+	toColumn: 'Territorys Lookup'.SalesTerritoryKey
+

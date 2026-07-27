@@ -1,0 +1,63 @@
+table 'Product Category Sales (Unpivot Demo)'
+	lineageTag: f8cad82c-fb20-488e-8679-e8ea15a8a77f
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 87a0fd55-c8f1-4774-9eaa-81e4fb182bc6
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Product Category'
+		dataType: string
+		lineageTag: c6c024f1-8dae-4175-9a45-89e7a6d64d74
+		summarizeBy: none
+		sourceColumn: Product Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'North Region'
+		dataType: int64
+		formatString: 0
+		lineageTag: 094b8bdb-993d-4200-a99c-503ea86c3e63
+		summarizeBy: sum
+		sourceColumn: North Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Central Region'
+		dataType: int64
+		formatString: 0
+		lineageTag: f3667cea-a3f7-4861-bf9b-40c2ea4a2840
+		summarizeBy: sum
+		sourceColumn: Central Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'South Region'
+		dataType: int64
+		formatString: 0
+		lineageTag: c7097e77-9481-4faa-954d-617bcb048ccb
+		summarizeBy: sum
+		sourceColumn: South Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Product Category Sales (Unpivot Demo)' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\INT_Formation\PowerBI_training\resources\AdventureWorks+Raw+Data\AdventureWorks Raw Data\Product Category Sales (Unpivot Demo).csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}, {"Product Category", type text}, {"North Region", Int64.Type}, {"Central Region", Int64.Type}, {"South Region", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
