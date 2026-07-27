@@ -404,6 +404,9 @@ table 'Measure Table'
 		formatString: 0
 		lineageTag: adff4918-7ea2-47a0-a109-ec224487467e
 
+	measure 'zz Measure test' = "test"
+		lineageTag: aa51b04c-e70b-425c-b3c0-75b080b65647
+
 	partition 'Measure Table' = m
 		mode: import
 		source =
