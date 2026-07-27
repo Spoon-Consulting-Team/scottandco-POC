@@ -1,0 +1,28 @@
+table 'Price Adjustment (%)'
+	lineageTag: e3bc71ee-cf4d-4a87-90fe-74c5bf725933
+
+	measure 'Price Adjustment (%) Value' = SELECTEDVALUE('Price Adjustment (%)'[Price Adjustment (%)], 0)
+		lineageTag: 81cf9693-90fe-4d73-8413-9ec42e46d056
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Price Adjustment (%)'
+		lineageTag: c821a449-37ab-4282-b16e-05a94292eee7
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Price Adjustment (%)' = calculated
+		mode: import
+		source = GENERATESERIES(-1, 1, 0.1)
+
+	annotation PBI_Id = 51115c7118a44a2584f92b58c4c89e03
+

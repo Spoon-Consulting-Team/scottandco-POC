@@ -1,0 +1,7 @@
+role Pacific
+	modelPermission: read
+
+	tablePermission 'Territorys Lookup' = [Continent] == "Pacific"
+
+	annotation PBI_Id = 04b2bc6c5f8242dfa66cfa3184f767fc
+

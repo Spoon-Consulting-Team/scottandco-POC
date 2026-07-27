@@ -1,0 +1,7 @@
+role 'North America'
+	modelPermission: read
+
+	tablePermission 'Territorys Lookup' = [Continent] == "North America"
+
+	annotation PBI_Id = 1b600e9e16114fb2b3e00e292b253a5e
+
