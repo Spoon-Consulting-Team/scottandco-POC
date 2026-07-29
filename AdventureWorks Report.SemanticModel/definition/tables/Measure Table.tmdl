@@ -407,6 +407,12 @@ table 'Measure Table'
 	measure 'zz Measure test' = "test"
 		lineageTag: aa51b04c-e70b-425c-b3c0-75b080b65647
 
+	measure 'zz display 32' = ```
+			32 
+			```
+		formatString: 0
+		lineageTag: a1a3752c-2355-4257-84f4-a7d3356b1d57
+
 	partition 'Measure Table' = m
 		mode: import
 		source =
